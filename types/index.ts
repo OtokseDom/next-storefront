@@ -1,6 +1,7 @@
 export interface Product {
   sku: string;
   name: string;
+  description: string;
   imageUrl: string;
   regularPrice: number; // Integer cents — avoids floating point errors and matches Stripe amounts.
   memberPrice: number; // Integer cents, always lower than regularPrice.

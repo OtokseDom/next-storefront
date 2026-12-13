@@ -22,7 +22,7 @@ export default function AddToCartButton({
       type="button"
       disabled={isOutOfStock}
       onClick={() => addItem(product.sku, product.stock)}
-      className={`rounded-lg bg-neutral-900 px-3.5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 ${className}`}
+      className={`border-2 border-black bg-[#E5484D] px-3.5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all enabled:hover:translate-x-[3px] enabled:hover:translate-y-[3px] enabled:hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-not-allowed disabled:border-neutral-400 disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none ${className}`}
     >
       {isOutOfStock ? "Out of stock" : "Add to cart"}
     </button>

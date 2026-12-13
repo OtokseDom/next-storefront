@@ -24,13 +24,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-neutral-50 font-sans text-neutral-900 antialiased">
+      <body className="flex min-h-full flex-col bg-white font-sans text-black antialiased">
         <Header />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           {children}
         </main>
-        <footer className="border-t border-neutral-200 py-6 text-center text-sm text-neutral-500">
-          Demo storefront — prices shown in USD.
+        <footer className="border-t-2 border-black bg-white py-4">
+          <p className="mx-auto w-full max-w-6xl px-4 font-mono text-[10px] uppercase tracking-wider text-neutral-600 sm:px-6 lg:px-8">
+            {"// End of transmission — demo storefront — prices in USD"}
+          </p>
         </footer>
       </body>
     </html>

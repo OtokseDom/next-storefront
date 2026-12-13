@@ -15,9 +15,9 @@ export default function ProductPage({ params }: PageProps<"/products/[sku]">) {
     <div>
       <Link
         href="/"
-        className="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+        className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-600 transition-colors hover:text-[#E5484D]"
       >
-        &larr; Back to products
+        &larr; Back to index
       </Link>
 
       {/* Params are awaited inside the boundary, keeping the page shell instant to prefetch. */}
@@ -41,62 +41,77 @@ async function ProductDetails({
   const isLowStock = product.stock > 0 && product.stock <= 3;
 
   return (
-    <div className="mt-6 grid gap-8 lg:grid-cols-2">
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200">
+    <div className="mt-4 grid gap-8 lg:grid-cols-2">
+      <div className="group relative aspect-square overflow-hidden border-2 border-black bg-neutral-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <Image
           src={product.imageUrl}
           alt={product.name}
           fill
           priority
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className={
+            isOutOfStock
+              ? "object-cover grayscale contrast-150"
+              : "object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+          }
         />
+
+        {isOutOfStock && (
+          <span className="absolute inset-x-3 top-1/2 -translate-y-1/2 -rotate-6 border-y-4 border-black bg-[#E5484D] py-3 text-center font-mono text-xl font-black uppercase tracking-tight text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            [ Out of stock ]
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col">
-        <p className="text-xs font-medium uppercase tracking-wider text-neutral-500">
-          SKU {product.sku}
+        <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+          {`// Product data — SKU:${product.sku}`}
         </p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="mt-2 font-black text-3xl uppercase leading-none tracking-tighter sm:text-4xl">
           {product.name}
         </h1>
 
-        <div className="mt-6 rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-          <div className="flex items-baseline justify-between gap-4 text-sm">
-            <span className="text-neutral-500">Regular price</span>
-            <span className="text-neutral-900">
-              {formatPrice(product.regularPrice)}
-            </span>
+        <p className="mt-4 border-l-4 border-[#E5484D] pl-3 font-mono text-sm leading-relaxed text-neutral-700">
+          <span className="text-[#E5484D]">&gt;</span> {product.description}
+        </p>
+
+        <div className="mt-6 border-2 border-black bg-white font-mono text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex items-center justify-between gap-4 border-b-2 border-black px-4 py-3">
+            <span className="uppercase text-neutral-500">Regular price</span>
+            <span>{formatPrice(product.regularPrice)}</span>
           </div>
-          <div className="mt-2 flex items-baseline justify-between gap-4 text-sm">
-            <span className="font-medium text-emerald-700">Member price</span>
-            <span className="font-semibold text-emerald-700">
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <span className="border border-black bg-[#E5484D] px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-black">
+              Member price
+            </span>
+            <span className="text-lg font-bold text-[#E5484D]">
               {formatPrice(product.memberPrice)}
             </span>
           </div>
-          <p className="mt-3 border-t border-neutral-100 pt-3 text-xs text-neutral-500">
-            Join the membership in your cart to save {formatPrice(savings)} on
-            this item.
+          <p className="border-t-2 border-black bg-neutral-50 px-4 py-2 text-xs text-neutral-600">
+            {`// Save ${formatPrice(savings)} with membership`}
           </p>
         </div>
 
-        <p className="mt-4 text-sm">
+        <p className="mt-4 font-mono text-xs font-bold uppercase tracking-wider">
+          <span className="text-neutral-500">Status:</span>{" "}
           {isOutOfStock ? (
-            <span className="font-medium text-red-600">Out of stock</span>
+            <span className="bg-[#E5484D] px-1.5 py-0.5 text-black">
+              [ Out of stock ]
+            </span>
           ) : isLowStock ? (
-            <span className="font-medium text-amber-600">
-              Low stock — only {product.stock} left
+            <span className="bg-black px-1.5 py-0.5 text-white">
+              [ Low stock — {product.stock} left ]
             </span>
           ) : (
-            <span className="font-medium text-emerald-700">In stock</span>
+            <span className="bg-black px-1.5 py-0.5 text-white">
+              [ In stock — {product.stock} units ]
+            </span>
           )}
         </p>
 
         <div className="mt-6">
-          <AddToCartButton
-            product={product}
-            className="w-full py-3 text-base"
-          />
+          <AddToCartButton product={product} className="w-full py-3" />
         </div>
       </div>
     </div>
@@ -105,14 +120,14 @@ async function ProductDetails({
 
 function ProductDetailsSkeleton() {
   return (
-    <div className="mt-6 grid animate-pulse gap-8 lg:grid-cols-2">
-      <div className="aspect-square rounded-2xl bg-neutral-200" />
+    <div className="mt-4 grid animate-pulse gap-8 lg:grid-cols-2">
+      <div className="aspect-square border-2 border-black bg-neutral-200" />
       <div className="space-y-4">
-        <div className="h-3 w-24 rounded bg-neutral-200" />
-        <div className="h-8 w-2/3 rounded bg-neutral-200" />
-        <div className="h-32 rounded-xl bg-neutral-200" />
-        <div className="h-6 w-32 rounded bg-neutral-200" />
-        <div className="h-12 w-full rounded-lg bg-neutral-200" />
+        <div className="h-3 w-32 border border-black bg-neutral-200" />
+        <div className="h-9 w-2/3 border-2 border-black bg-neutral-200" />
+        <div className="h-20 border-2 border-black bg-neutral-200" />
+        <div className="h-32 border-2 border-black bg-neutral-200" />
+        <div className="h-12 w-full border-2 border-black bg-neutral-200" />
       </div>
     </div>
   );

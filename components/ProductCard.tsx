@@ -11,56 +11,67 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   // Stock rule: an item with zero stock can never be added to the cart.
   const isOutOfStock = product.stock === 0;
-  const isLowStock = product.stock > 0 && product.stock <= 3;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200 transition-shadow hover:shadow-md">
+    <article className="group flex flex-col border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       <Link
         href={`/products/${product.sku}`}
-        className="relative block aspect-square overflow-hidden bg-neutral-100"
+        className="relative block aspect-square overflow-hidden border-b-2 border-black bg-neutral-100"
       >
         <Image
           src={product.imageUrl}
           alt={product.name}
           fill
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className={
+            isOutOfStock
+              ? "object-cover grayscale contrast-150"
+              : "object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+          }
         />
+
+        <span className="absolute left-2 top-2 bg-black px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+          SKU:{product.sku}
+        </span>
+        <span className="absolute right-2 top-2 bg-black px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+          Stock:{product.stock}
+        </span>
+
         {isOutOfStock && (
-          <span className="absolute left-3 top-3 rounded-full bg-neutral-900/85 px-2.5 py-1 text-xs font-medium text-white">
-            Out of stock
-          </span>
-        )}
-        {isLowStock && (
-          <span className="absolute left-3 top-3 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
-            Only {product.stock} left
+          <span className="absolute inset-x-2 top-1/2 -translate-y-1/2 -rotate-6 border-y-4 border-black bg-[#E5484D] py-2 text-center font-mono text-base font-black uppercase tracking-tight text-black">
+            [ Out of stock ]
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="text-sm font-medium leading-snug">
-          <Link href={`/products/${product.sku}`} className="hover:underline">
+      <div className="flex flex-1 flex-col p-3">
+        <h3 className="font-black text-sm uppercase leading-tight tracking-tight">
+          <Link
+            href={`/products/${product.sku}`}
+            className="transition-colors hover:text-[#E5484D]"
+          >
             {product.name}
           </Link>
         </h3>
 
-        <div className="space-y-0.5 text-sm">
-          <p className="flex items-baseline justify-between gap-2">
-            <span className="text-neutral-500">Regular</span>
-            <span className="text-neutral-700">
+        <div className="mt-2 border-t-2 border-black pt-2 font-mono text-xs">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="uppercase text-neutral-500">Regular</span>
+            <span className="text-neutral-600">
               {formatPrice(product.regularPrice)}
             </span>
-          </p>
-          <p className="flex items-baseline justify-between gap-2">
-            <span className="font-medium text-emerald-700">Member</span>
-            <span className="font-semibold text-emerald-700">
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-2">
+            <span className="border border-black bg-[#E5484D] px-1 py-0.5 text-[10px] font-bold uppercase leading-none text-black">
+              Member price
+            </span>
+            <span className="text-sm font-bold text-[#E5484D]">
               {formatPrice(product.memberPrice)}
             </span>
-          </p>
+          </div>
         </div>
 
-        <div className="mt-auto">
+        <div className="mt-auto pt-3">
           <AddToCartButton product={product} className="w-full" />
         </div>
       </div>

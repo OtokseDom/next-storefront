@@ -10,28 +10,30 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
-          Storefront<span className="text-emerald-600">.</span>
+    <header className="sticky top-0 z-20 border-b-2 border-black bg-white">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 bg-[#E5484D]" />
+          <span className="truncate font-black text-base uppercase leading-none tracking-tighter sm:text-lg">
+            Storefront
+          </span>
+          <span className="hidden font-mono text-xs text-neutral-500 md:inline">
+            {"// escoto.dev"}
+          </span>
         </Link>
-        <nav className="flex items-center gap-6 text-sm font-medium">
+
+        <nav className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider sm:text-[11px]">
           <Link
             href="/"
-            className="text-neutral-600 transition-colors hover:text-neutral-900"
+            className="border-2 border-black bg-white px-2 py-1.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-neutral-100 hover:shadow-none"
           >
-            Products
+            Index
           </Link>
           <Link
             href="/cart"
-            className="flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900"
+            className="border-2 border-black bg-black px-2 py-1.5 text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#E5484D] hover:text-black hover:shadow-none"
           >
-            Cart
-            {itemCount > 0 && (
-              <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold leading-none text-white">
-                {itemCount}
-              </span>
-            )}
+            Cart [{itemCount}]
           </Link>
         </nav>
       </div>

@@ -11,8 +11,11 @@ export default function CartPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        Cart
+      <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+        {"// Cart readout"}
+      </p>
+      <h1 className="mt-2 font-black text-3xl uppercase tracking-tighter sm:text-4xl">
+        Cart<span className="text-[#E5484D]">.</span>
       </h1>
       <div className="mt-6">
         <CartView products={products} />

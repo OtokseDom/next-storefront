@@ -2,6 +2,7 @@
   {
     "sku": "AUD-001",
     "name": "Aurora Wireless Headphones",
+    "description": "Over-ear wireless headphones tuned for long sessions. 40 hours of battery, USB-C, no app required.",
     "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 12999,
     "memberPrice": 10999,
@@ -10,6 +11,7 @@
   {
     "sku": "WCH-002",
     "name": "Horizon Smartwatch",
+    "description": "Square-faced smartwatch with an always-on display and a full week of battery life.",
     "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 19999,
     "memberPrice": 16999,
@@ -18,6 +20,7 @@
   {
     "sku": "RUN-003",
     "name": "Velocity Running Shoes",
+    "description": "Lightweight daily trainers with a breathable knit upper and a grippy outsole.",
     "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 8999,
     "memberPrice": 7499,
@@ -26,6 +29,7 @@
   {
     "sku": "SUN-004",
     "name": "Metro Polarized Sunglasses",
+    "description": "Polarized acetate frames that cut glare without cutting style.",
     "imageUrl": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 5999,
     "memberPrice": 4999,
@@ -34,6 +38,7 @@
   {
     "sku": "BAG-005",
     "name": "Summit Daypack 24L",
+    "description": "Commuter daypack with a padded laptop sleeve, weatherproof zips and a 24L main compartment.",
     "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 7499,
     "memberPrice": 6299,
@@ -42,6 +47,7 @@
   {
     "sku": "CAM-006",
     "name": "Retro Compact Camera",
+    "description": "Compact digital camera with a 35mm feel, built-in flash and point-and-shoot simplicity.",
     "imageUrl": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 24999,
     "memberPrice": 21999,
@@ -50,6 +56,7 @@
   {
     "sku": "KEY-007",
     "name": "Tactile Mechanical Keyboard",
+    "description": "Hot-swappable mechanical keyboard with tactile switches and a solid aluminum frame.",
     "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 10999,
     "memberPrice": 9499,
@@ -58,6 +65,7 @@
   {
     "sku": "MUG-008",
     "name": "Bean & Brew Ceramic Mug",
+    "description": "Heavyweight ceramic mug that keeps coffee hot and desks looking sharp.",
     "imageUrl": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 2299,
     "memberPrice": 1899,
@@ -66,6 +74,7 @@
   {
     "sku": "LMP-009",
     "name": "Lumen Desk Lamp",
+    "description": "Adjustable LED desk lamp with warm and cool modes for late-night builds.",
     "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 4599,
     "memberPrice": 3899,
@@ -74,6 +83,7 @@
   {
     "sku": "CHR-010",
     "name": "Ergo Lounge Chair",
+    "description": "Low-slung lounge chair with a wide seat and a breathable woven back.",
     "imageUrl": "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=1200&q=80",
     "regularPrice": 32999,
     "memberPrice": 28999,
