@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AddToCartButton from "@/components/AddToCartButton";
+import ColorableImage from "@/components/ColorableImage";
 import { formatPrice } from "@/lib/pricing";
 import { getProductBySku, getProducts } from "@/lib/products";
 
@@ -43,17 +43,12 @@ async function ProductDetails({
   return (
     <div className="mt-4 grid gap-8 lg:grid-cols-2">
       <div className="group relative aspect-square overflow-hidden border-2 border-black bg-neutral-100 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <Image
+        <ColorableImage
           src={product.imageUrl}
           alt={product.name}
-          fill
-          priority
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className={
-            isOutOfStock
-              ? "object-cover grayscale contrast-150"
-              : "object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
-          }
+          priority
+          forceGrayscale={isOutOfStock}
         />
 
         {isOutOfStock && (

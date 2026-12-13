@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import ColorableImage from "@/components/ColorableImage";
 import { calcTotals, formatPrice, getUnitPrice } from "@/lib/pricing";
 import { useCartStore } from "@/store/cart";
 import type { CheckoutPayload, Product } from "@/types";
@@ -93,12 +93,10 @@ export default function CartView({ products }: CartViewProps) {
               href={`/products/${product.sku}`}
               className="relative h-20 w-20 shrink-0 overflow-hidden border-2 border-black bg-neutral-100 sm:h-24 sm:w-24"
             >
-              <Image
+              <ColorableImage
                 src={product.imageUrl}
                 alt={product.name}
-                fill
                 sizes="96px"
-                className="object-cover grayscale transition-all duration-300 hover:grayscale-0"
               />
             </Link>
 

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
+import ColorableImage from "@/components/ColorableImage";
 import { formatPrice } from "@/lib/pricing";
 import type { Product } from "@/types";
 
@@ -18,16 +18,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         href={`/products/${product.sku}`}
         className="relative block aspect-square overflow-hidden border-b-2 border-black bg-neutral-100"
       >
-        <Image
+        <ColorableImage
           src={product.imageUrl}
           alt={product.name}
-          fill
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className={
-            isOutOfStock
-              ? "object-cover grayscale contrast-150"
-              : "object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
-          }
+          forceGrayscale={isOutOfStock}
         />
 
         <span className="absolute left-2 top-2 bg-black px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
