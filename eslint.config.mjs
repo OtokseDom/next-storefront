@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tooling runtime files, not app source:
+    ".github/**",
   ]),
 ]);
 

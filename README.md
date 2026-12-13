@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Storefront
 
-## Getting Started
+Small storefront demo built for a technical assignment: product list and detail pages, a member-priced cart, and hosted Stripe Checkout in test mode.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router, Server Components, Cache Components) · TypeScript · Tailwind CSS v4 · Zustand · Stripe (test mode)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # add STRIPE_SECRET_KEY (test mode)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The only environment variable is `STRIPE_SECRET_KEY` (Stripe Dashboard → Developers → API keys, test mode). It stays server-side; there is no Stripe.js on the client because Checkout is hosted by Stripe.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stripe test mode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Checkout redirects to Stripe's hosted page. Use test card `4242 4242 4242 4242` with any future expiry date, any CVC, and any ZIP.
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- **Product data** lives in `data/products.json` (prices in integer cents). It is read through `lib/products.ts` in Server Components; only plain product props cross into Client Components.
+- **Cart state** is Zustand (`store/cart.ts`) and holds just `{ sku, quantity }` lines plus the `isMember` toggle. No prices are stored client-side.
+- **Pricing** lives in `lib/pricing.ts` and is shared by the cart UI and the checkout API, so displayed totals and charged totals always agree.
+- **Checkout** (`app/api/checkout/route.ts`) re-reads the catalog, re-validates stock, merges duplicate lines and rebuilds Stripe line-item prices server-side. Client quantities are validated; client prices are never accepted.
+- **Hosted Stripe Checkout** is created with the server SDK only, then the browser is redirected to `session.url`. Success lands on `/checkout/success`; cancel returns to `/cart`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route                | Purpose                                |
+| -------------------- | -------------------------------------- |
+| `/`                  | Product list                           |
+| `/products/[sku]`    | Product detail                         |
+| `/cart`              | Cart, membership toggle, totals        |
+| `/checkout/success`  | Order confirmation                     |
+| `POST /api/checkout` | Validates cart, creates Stripe session |
 
-## Deploy on Vercel
+## Notes and known trade-offs
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- The cart is intentionally in-memory: refreshing or returning from Stripe resets it (scope choice for this assignment).
+- Membership is a demo toggle, not a real entitlement.
+- There are no webhooks or session verification; the success page assumes the redirect implies payment.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What I would add for production
+
+- **Cart persistence** (Zustand `persist` or a server-side cart) so refreshes and Stripe round-trips keep items.
+- **Real auth and membership** so entitlement is verified server-side instead of a client toggle.
+- **Stripe webhooks** (`checkout.session.completed`) to confirm payment and drive fulfilment, plus session verification before showing a success page.
+- **Inventory reservations** so concurrent checkouts cannot oversell stock.
+- **A real catalog** (database/CMS) with search and filtering instead of a JSON file.
+- **Tests** (unit tests for pricing, Playwright checkout e2e), error monitoring, and rate limiting on the checkout API.
